@@ -1,0 +1,52 @@
+[package]
+name = "strix-rs"
+version = "0.1.0"
+edition = "2024"
+authors = ["Strix <hi@usestrix.com>"]
+description = "Strix headless agent (Rust rewrite)"
+license = "Apache-2.0"
+
+[dependencies]
+# async 基础
+tokio = { version = "1.48", features = ["macros", "rt-multi-thread", "time"] }
+anyhow = "1.0"
+thiserror = "2.0"
+
+# HTTP / JSON / 模板
+reqwest = { version = "0.12", features = [
+    "json",
+    "gzip",
+    "brotli",
+    "deflate",
+    "rustls-tls",
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+askama = "0.14"
+bytes = "1.9"
+tar = "0.4"
+
+# 数据与工具
+regex = "1.12"
+walkdir = "2.5"
+globset = "0.4"
+uuid = { version = "1.19", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde", "clock"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+
+# 并发辅助
+parking_lot = "0.12"
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+async-trait = "0.1"
+bollard = { version = "0.19", features = ["ssl"] }
+futures-util = "0.3"
+fastrand = "2.3"
+rust-embed = "8.9"
+async-recursion = "1.1"
+
+[dev-dependencies]
+tempfile = "3.14"
+axum = { version = "0.8", features = ["json"] }
