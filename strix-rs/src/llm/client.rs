@@ -88,16 +88,8 @@ impl LlmClient {
             "system",
             serde_json::Value::String(system_prompt),
         ));
-        let agent_id = self
-            .config
-            .agent_id
-            .as_deref()
-            .unwrap_or("unknown_agent");
-        let agent_name = self
-            .config
-            .agent_name
-            .as_deref()
-            .unwrap_or(agent_id);
+        let agent_id = self.config.agent_id.as_deref().unwrap_or("unknown_agent");
+        let agent_name = self.config.agent_name.as_deref().unwrap_or(agent_id);
         if let Some(id_msg) = build_identity_message(agent_name, agent_id) {
             messages.push(id_msg);
         }
@@ -640,7 +632,7 @@ mod tests {
 
     #[tokio::test]
     async fn injects_agent_identity_message() {
-        use axum::{routing::post, Json, Router};
+        use axum::{Json, Router, routing::post};
         use serde_json::json;
         use tokio::sync::mpsc;
 

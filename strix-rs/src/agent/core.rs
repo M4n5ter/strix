@@ -456,7 +456,10 @@ fn route_inter_agent_messages(content: &str, current_agent: &str) {
         if let Some(t) = target
             && t != current_agent
         {
-            bus_send(&t, format!("<inter_agent_message>{}</inter_agent_message>", block));
+            bus_send(
+                &t,
+                format!("<inter_agent_message>{}</inter_agent_message>", block),
+            );
         }
     }
 }
@@ -700,7 +703,7 @@ mod tests {
 
     #[tokio::test]
     async fn wait_for_message_does_not_burn_iterations_and_wakes_on_bus() {
-        use axum::{routing::post, Json, Router};
+        use axum::{Json, Router, routing::post};
         use serde_json::json;
         use std::sync::atomic::AtomicUsize;
         use tokio::time::sleep;
@@ -761,7 +764,11 @@ mod tests {
         let target = agent.state.agent_id.clone();
         tokio::spawn(async move {
             sleep(Duration::from_millis(50)).await;
-            bus_send(&target, "<inter_agent_message><content>external</content></inter_agent_message>".to_string());
+            bus_send(
+                &target,
+                "<inter_agent_message><content>external</content></inter_agent_message>"
+                    .to_string(),
+            );
         });
 
         let outcome = agent.run("root task").await.unwrap();
@@ -813,7 +820,7 @@ mod tests {
 
     #[tokio::test]
     async fn child代理共享sandbox并注册() {
-        use axum::{routing::post, Json, Router};
+        use axum::{Json, Router, routing::post};
         use serde_json::json;
         use tokio::sync::Mutex as AsyncMutex;
 
